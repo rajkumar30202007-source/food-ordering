@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore restaurants, browse food categories and order your favourite dishes with FoodieHub.">
+  <meta name="theme-color" content="#9a3412">
+  <title>FoodieHub | Restaurants &amp; Food Delivery</title>
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">FoodieHub</a>
+
+    <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#restaurants">Restaurants</a></li>
+        <li><a href="#menu">Menu</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button class="cart-btn" type="button" id="cart-button">Cart <span class="cart-count" id="cart-count">0</span><span class="visually-hidden"> items</span></button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="page-title">
+      <h1 id="page-title">Hungry? Great food is minutes away.</h1>
+      <p>Discover restaurants near you, pick a cuisine and order in a few taps.</p>
+      <a class="btn" href="#restaurants">Browse restaurants</a>
+    </section>
+
+    <section class="section" id="categories" aria-labelledby="categories-title">
+      <h2 id="categories-title">Browse by category</h2>
+      <ul class="chips">
+          <li><button class="chip" type="button" data-filter="all" aria-pressed="true">All</button></li>
+          <li><button class="chip" type="button" data-filter="chinese" aria-pressed="false">Chinese</button></li>
+          <li><button class="chip" type="button" data-filter="desserts" aria-pressed="false">Desserts</button></li>
+          <li><button class="chip" type="button" data-filter="healthy" aria-pressed="false">Healthy</button></li>
+          <li><button class="chip" type="button" data-filter="indian" aria-pressed="false">Indian</button></li>
+          <li><button class="chip" type="button" data-filter="italian" aria-pressed="false">Italian</button></li>
+          <li><button class="chip" type="button" data-filter="japanese" aria-pressed="false">Japanese</button></li>
+          <li><button class="chip" type="button" data-filter="mexican" aria-pressed="false">Mexican</button></li>
+      </ul>
+    </section>
+
+    <section class="section" id="restaurants" aria-labelledby="restaurants-title">
+      <h2 id="restaurants-title">Restaurants near you</h2>
+      <p class="result-count" id="result-count" aria-live="polite">8 restaurants</p>
+      <ul class="restaurant-grid" id="restaurant-grid">
+        <li class="card-wrap" data-category="indian">
+          <article class="card">
+            <img class="card-img" src="img/spice-route.svg" alt="" width="400" height="260" loading="lazy">
+            <div class="card-body">
+              <p class="card-cuisine">Indian</p>
+              <h3 class="card-title">Spice Route</h3>
+              <p class="card-meta"><span><span aria-hidden="true">&#9733;</span> 4.6<span class="visually-hidden"> out of 5</span></span> <span aria-hidden="true">&middot;</span> <span>25-30 min</span> <span aria-hidden="true">&middot;</span> <span aria-label="Price level 2 of 3">$$</span></p>
+              <a class="card-link" href="#menu">View menu<span class="visually-hidden"> for Spice Route</span></a>
+            </div>
+          </article>
+        </li>
+        <li class="card-wrap" data-category="italian">
+          <article class="card">
+            <img class="card-img" src="img/napoli-slice.svg" alt="" width="400" height="260" loading="lazy">
+            <div class="card-body">
+              <p class="card-cuisine">Italian</p>
+              <h3 class="card-title">Napoli Slice</h3>
+              <p class="card-meta"><span><span aria-hidden="true">&#9733;</span> 4.4<span class="visually-hidden"> out of 5</span></span> <span aria-hidden="true">&middot;</span> <span>20-25 min</span> <span aria-hidden="true">&middot;</span> <span aria-label="Price level 2 of 3">$$</span></p>
+              <a class="card-link" href="#menu">View menu<span class="visually-hidden"> for Napoli Slice</span></a>
+            </div>
+          </article>
+        </li>
+        <li class="card-wrap" data-category="chinese">
+          <article class="card">
+            <img class="card-img" src="img/dragon-wok.svg" alt="" width="400" height="260" loading="lazy">
+            <div class="card-body">
+              <p class="card-cuisine">Chinese</p>
+              <h3 class="card-title">Dragon Wok</h3>
+              <p class="card-meta"><span><span aria-hidden="true">&#9733;</span> 4.3<span class="visually-hidden"> out of 5</span></span> <span aria-hidden="true">&middot;</span> <span>30-35 min</span> <span aria-hidden="true">&middot;</span> <span aria-label="Price level 1 of 3">$</span></p>
+              <a class="card-link" href="#menu">View menu<span class="visually-hidden"> for Dragon Wok</span></a>
+            </div>
+          </article>
+        </li>
+        <li class="card-wrap" data-category="healthy">
+          <article class="card">
+            <img class="card-img" src="img/green-bowl.svg" alt="" width="400" height="260" loading="lazy">
+            <div class="card-body">
+              <p class="card-cuisine">Healthy</p>
+              <h3 class="card-title">Green Bowl</h3>
+              <p class="card-meta"><span><span aria-hidden="true">&#9733;</span> 4.7<span class="visually-hidden"> out of 5</span></span> <span aria-hidden="true">&middot;</span> <span>15-20 min</span> <span aria-hidden="true">&middot;</span> <span aria-label="Price level 2 of 3">$$</span></p>
+              <a class="card-link" href="#menu">View menu<span class="visually-hidden"> for Green Bowl</span></a>
+            </div>
+          </article>
+        </li>
+        <li class="card-wrap" data-category="mexican">
+          <article class="card">
+            <img class="card-img" src="img/taco-fiesta.svg" alt="" width="400" height="260" loading="lazy">
+            <div class="card-body">
+              <p class="card-cuisine">Mexican</p>
+              <h3 class="card-title">Taco Fiesta</h3>
+              <p class="card-meta"><span><span aria-hidden="true">&#9733;</span> 4.2<span class="visually-hidden"> out of 5</span></span> <span aria-hidden="true">&middot;</span> <span>20-30 min</span> <span aria-hidden="true">&middot;</span> <span aria-label="Price level 1 of 3">$</span></p>
+              <a class="card-link" href="#menu">View menu<span class="visually-hidden"> for Taco Fiesta</span></a>
+            </div>
+          </article>
+        </li>
+        <li class="card-wrap" data-category="desserts">
+          <article class="card">
+            <img class="card-img" src="img/sweet-tooth-bakery.svg" alt="" width="400" height="260" loading="lazy">
+            <div class="card-body">
+              <p class="card-cuisine">Desserts</p>
+              <h3 class="card-title">Sweet Tooth Bakery</h3>
+              <p class="card-meta"><span><span aria-hidden="true">&#9733;</span> 4.8<span class="visually-hidden"> out of 5</span></span> <span aria-hidden="true">&middot;</span> <span>25-35 min</span> <span aria-hidden="true">&middot;</span> <span aria-label="Price level 2 of 3">$$</span></p>
+              <a class="card-link" href="#menu">View menu<span class="visually-hidden"> for Sweet Tooth Bakery</span></a>
+            </div>
+          </article>
+        </li>
+        <li class="card-wrap" data-category="indian">
+          <article class="card">
+            <img class="card-img" src="img/biryani-house.svg" alt="" width="400" height="260" loading="lazy">
+            <div class="card-body">
+              <p class="card-cuisine">Indian</p>
+              <h3 class="card-title">Biryani House</h3>
+              <p class="card-meta"><span><span aria-hidden="true">&#9733;</span> 4.5<span class="visually-hidden"> out of 5</span></span> <span aria-hidden="true">&middot;</span> <span>35-40 min</span> <span aria-hidden="true">&middot;</span> <span aria-label="Price level 2 of 3">$$</span></p>
+              <a class="card-link" href="#menu">View menu<span class="visually-hidden"> for Biryani House</span></a>
+            </div>
+          </article>
+        </li>
+        <li class="card-wrap" data-category="japanese">
+          <article class="card">
+            <img class="card-img" src="img/sushi-zen.svg" alt="" width="400" height="260" loading="lazy">
+            <div class="card-body">
+              <p class="card-cuisine">Japanese</p>
+              <h3 class="card-title">Sushi Zen</h3>
+              <p class="card-meta"><span><span aria-hidden="true">&#9733;</span> 4.6<span class="visually-hidden"> out of 5</span></span> <span aria-hidden="true">&middot;</span> <span>30-40 min</span> <span aria-hidden="true">&middot;</span> <span aria-label="Price level 3 of 3">$$$</span></p>
+              <a class="card-link" href="#menu">View menu<span class="visually-hidden"> for Sushi Zen</span></a>
+            </div>
+          </article>
+        </li>
+      </ul>
+      <p class="empty-message" id="empty-message" hidden>No restaurants in this category yet.</p>
+    </section>
+
+    <section class="section" id="menu" aria-labelledby="menu-title">
+      <h2 id="menu-title">Popular dishes</h2>
+      <ul class="dish-grid">
+        <li>
+          <article class="dish">
+            <h3 class="dish-title">Butter Chicken</h3>
+            <p class="dish-from">from Spice Route</p>
+            <p class="dish-desc">Creamy tomato gravy with naan.</p>
+            <div class="dish-foot"><p class="dish-price">&#8377;249</p><button class="btn btn-small" type="button" data-add="Butter Chicken">Add<span class="visually-hidden"> Butter Chicken to cart</span></button></div>
+          </article>
+        </li>
+        <li>
+          <article class="dish">
+            <h3 class="dish-title">Margherita Pizza</h3>
+            <p class="dish-from">from Napoli Slice</p>
+            <p class="dish-desc">Wood-fired, fresh basil and mozzarella.</p>
+            <div class="dish-foot"><p class="dish-price">&#8377;299</p><button class="btn btn-small" type="button" data-add="Margherita Pizza">Add<span class="visually-hidden"> Margherita Pizza to cart</span></button></div>
+          </article>
+        </li>
+        <li>
+          <article class="dish">
+            <h3 class="dish-title">Veg Hakka Noodles</h3>
+            <p class="dish-from">from Dragon Wok</p>
+            <p class="dish-desc">Wok-tossed noodles with crunchy veg.</p>
+            <div class="dish-foot"><p class="dish-price">&#8377;179</p><button class="btn btn-small" type="button" data-add="Veg Hakka Noodles">Add<span class="visually-hidden"> Veg Hakka Noodles to cart</span></button></div>
+          </article>
+        </li>
+        <li>
+          <article class="dish">
+            <h3 class="dish-title">Quinoa Power Bowl</h3>
+            <p class="dish-from">from Green Bowl</p>
+            <p class="dish-desc">Quinoa, chickpeas, avocado, greens.</p>
+            <div class="dish-foot"><p class="dish-price">&#8377;269</p><button class="btn btn-small" type="button" data-add="Quinoa Power Bowl">Add<span class="visually-hidden"> Quinoa Power Bowl to cart</span></button></div>
+          </article>
+        </li>
+        <li>
+          <article class="dish">
+            <h3 class="dish-title">Chicken Tacos (3)</h3>
+            <p class="dish-from">from Taco Fiesta</p>
+            <p class="dish-desc">Soft shells with salsa and slaw.</p>
+            <div class="dish-foot"><p class="dish-price">&#8377;219</p><button class="btn btn-small" type="button" data-add="Chicken Tacos (3)">Add<span class="visually-hidden"> Chicken Tacos (3) to cart</span></button></div>
+          </article>
+        </li>
+        <li>
+          <article class="dish">
+            <h3 class="dish-title">Chocolate Lava Cake</h3>
+            <p class="dish-from">from Sweet Tooth Bakery</p>
+            <p class="dish-desc">Warm centre, vanilla cream.</p>
+            <div class="dish-foot"><p class="dish-price">&#8377;149</p><button class="btn btn-small" type="button" data-add="Chocolate Lava Cake">Add<span class="visually-hidden"> Chocolate Lava Cake to cart</span></button></div>
+          </article>
+        </li>
+      </ul>
+      <p class="cart-status" id="cart-status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>FoodieHub &copy; 2026 &middot; Demo project, orders are not processed.</p>
+    <a href="#main-content">Back to top</a>
+  </footer>
+</body>
+</html>
