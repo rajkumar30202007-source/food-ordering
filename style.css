@@ -162,3 +162,102 @@ button:focus-visible {
   text-decoration: none;
   cursor: pointer;
 }
+
+/* ===== 2. Layout: sections, category chips (Flexbox), cards and dishes (Grid) ===== */
+.section {
+  width: min(1200px, 100% - 2 * var(--page-pad));
+  margin-inline: auto;
+  padding-block: clamp(1.75rem, 5vw, 3rem) 0;
+}
+.section h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(1.4rem, 3vw + 0.6rem, 2rem);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+/* Category chips: single scrolling row on phones */
+.chips {
+  display: flex;
+  gap: 0.5rem;
+  padding-bottom: 0.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+}
+.chip {
+  flex: none;
+  min-height: 44px;
+  padding: 0.4rem 1rem;
+  border: 2px solid var(--brand);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--brand-dark);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  scroll-snap-align: start;
+}
+.chip[aria-pressed="true"] { background: var(--brand); color: #fff; }
+
+.result-count { margin-bottom: 1rem; color: var(--muted); }
+.empty-message { padding: 1rem; border-radius: 8px; background: #f6e8dc; }
+.empty-message[hidden] { display: none; }
+
+/* Restaurant cards: CSS Grid. One column by default (mobile-first). */
+.restaurant-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap);
+}
+.card-wrap[hidden] { display: none; }
+.card-wrap { container-type: inline-size; container-name: card; }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+.card-img { width: 100%; aspect-ratio: 400 / 260; object-fit: cover; }
+.card-body { display: flex; flex: 1; flex-direction: column; gap: 0.25rem; padding: 1rem; }
+.card-cuisine { color: var(--brand-dark); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.card-title { font-size: 1.2rem; line-height: 1.3; }
+.card-meta { display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; color: var(--muted); font-size: 0.95rem; }
+.card-link { margin-top: auto; padding-top: 0.5rem; font-weight: 700; }
+
+/* Popular dishes: Grid */
+.dish-grid { display: grid; grid-template-columns: 1fr; gap: var(--gap); }
+.dish {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  height: 100%;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+.dish-title { font-size: 1.1rem; }
+.dish-from { color: var(--muted); font-size: 0.9rem; }
+.dish-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: auto; padding-top: 0.75rem; }
+.dish-price { font-size: 1.1rem; font-weight: 800; }
+.btn-small { min-height: 44px; padding: 0.4rem 1.1rem; background: var(--brand); color: #fff; }
+.btn-small:hover { background: var(--brand-dark); }
+
+.cart-status { min-height: 1.6em; margin-top: 1rem; font-weight: 600; }
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-top: clamp(2rem, 6vw, 4rem);
+  padding: 1.5rem var(--page-pad);
+  background: #1f1b18;
+  color: #fff;
+}
+.site-footer a { color: #fff; }
