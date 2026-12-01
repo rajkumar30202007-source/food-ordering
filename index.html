@@ -41,6 +41,7 @@
       <h2 id="categories-title">Browse by category</h2>
       <ul class="chips">
           <li><button class="chip" type="button" data-filter="all" aria-pressed="true">All</button></li>
+          <li><button class="chip" type="button" data-filter="burgers" aria-pressed="false">Burgers</button></li>
           <li><button class="chip" type="button" data-filter="chinese" aria-pressed="false">Chinese</button></li>
           <li><button class="chip" type="button" data-filter="desserts" aria-pressed="false">Desserts</button></li>
           <li><button class="chip" type="button" data-filter="healthy" aria-pressed="false">Healthy</button></li>
@@ -48,12 +49,13 @@
           <li><button class="chip" type="button" data-filter="italian" aria-pressed="false">Italian</button></li>
           <li><button class="chip" type="button" data-filter="japanese" aria-pressed="false">Japanese</button></li>
           <li><button class="chip" type="button" data-filter="mexican" aria-pressed="false">Mexican</button></li>
+          <li><button class="chip" type="button" data-filter="thai" aria-pressed="false">Thai</button></li>
       </ul>
     </section>
 
     <section class="section" id="restaurants" aria-labelledby="restaurants-title">
       <h2 id="restaurants-title">Restaurants near you</h2>
-      <p class="result-count" id="result-count" aria-live="polite">8 restaurants</p>
+      <p class="result-count" id="result-count" aria-live="polite">11 restaurants</p>
       <ul class="restaurant-grid" id="restaurant-grid">
         <li class="card-wrap" data-category="indian">
           <article class="card">
@@ -140,6 +142,39 @@
               <h3 class="card-title">Sushi Zen</h3>
               <p class="card-meta"><span><span aria-hidden="true">&#9733;</span> 4.6<span class="visually-hidden"> out of 5</span></span> <span aria-hidden="true">&middot;</span> <span>30-40 min</span> <span aria-hidden="true">&middot;</span> <span aria-label="Price level 3 of 3">$$$</span></p>
               <a class="card-link" href="#menu">View menu<span class="visually-hidden"> for Sushi Zen</span></a>
+            </div>
+          </article>
+        </li>
+        <li class="card-wrap" data-category="indian">
+          <article class="card">
+            <img class="card-img" src="img/dosa-corner.svg" alt="" width="400" height="260" loading="lazy">
+            <div class="card-body">
+              <p class="card-cuisine">South Indian</p>
+              <h3 class="card-title">Dosa Corner</h3>
+              <p class="card-meta"><span><span aria-hidden="true">&#9733;</span> 4.5<span class="visually-hidden"> out of 5</span></span> <span aria-hidden="true">&middot;</span> <span>20-25 min</span> <span aria-hidden="true">&middot;</span> <span aria-label="Price level 1 of 3">$</span></p>
+              <a class="card-link" href="#menu">View menu<span class="visually-hidden"> for Dosa Corner</span></a>
+            </div>
+          </article>
+        </li>
+        <li class="card-wrap" data-category="burgers">
+          <article class="card">
+            <img class="card-img" src="img/burger-barn.svg" alt="" width="400" height="260" loading="lazy">
+            <div class="card-body">
+              <p class="card-cuisine">Burgers</p>
+              <h3 class="card-title">Burger Barn</h3>
+              <p class="card-meta"><span><span aria-hidden="true">&#9733;</span> 4.1<span class="visually-hidden"> out of 5</span></span> <span aria-hidden="true">&middot;</span> <span>15-25 min</span> <span aria-hidden="true">&middot;</span> <span aria-label="Price level 1 of 3">$</span></p>
+              <a class="card-link" href="#menu">View menu<span class="visually-hidden"> for Burger Barn</span></a>
+            </div>
+          </article>
+        </li>
+        <li class="card-wrap" data-category="thai">
+          <article class="card">
+            <img class="card-img" src="img/bangkok-street.svg" alt="" width="400" height="260" loading="lazy">
+            <div class="card-body">
+              <p class="card-cuisine">Thai</p>
+              <h3 class="card-title">Bangkok Street</h3>
+              <p class="card-meta"><span><span aria-hidden="true">&#9733;</span> 4.4<span class="visually-hidden"> out of 5</span></span> <span aria-hidden="true">&middot;</span> <span>25-35 min</span> <span aria-hidden="true">&middot;</span> <span aria-label="Price level 2 of 3">$$</span></p>
+              <a class="card-link" href="#menu">View menu<span class="visually-hidden"> for Bangkok Street</span></a>
             </div>
           </article>
         </li>
