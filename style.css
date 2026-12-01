@@ -261,3 +261,67 @@ button:focus-visible {
   color: #fff;
 }
 .site-footer a { color: #fff; }
+
+/* ===== 3. Mobile-first media queries (min-width), container queries, hover ===== */
+
+/* Large phones / small tablets: 576px+ */
+@media (min-width: 36em) {
+  .restaurant-grid { grid-template-columns: repeat(2, 1fr); }
+  .dish-grid { grid-template-columns: repeat(2, 1fr); }
+  .chips { flex-wrap: wrap; overflow: visible; }
+}
+
+/* Tablets: 768px+ — nav moves inline, grid becomes fluid auto-fill */
+@media (min-width: 48em) {
+  .nav-toggle,
+  .js .nav-toggle { display: none; }
+
+  .site-nav,
+  .js .site-nav { display: block; flex-basis: auto; order: 0; margin-inline: auto; }
+
+  .nav-list { flex-direction: row; gap: 0.5rem; }
+  .nav-list a { padding: 0.5rem 0.8rem; border: 0; border-radius: 999px; }
+  .nav-list a:hover { background: #f6e8dc; text-decoration: none; }
+
+  .hero { align-items: flex-start; }
+
+  .restaurant-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr)); }
+  /* The first card spans two columns; its container query then switches it to a row layout. */
+  .card-wrap:first-child { grid-column: span 2; }
+}
+
+/* Desktop: 1024px+ */
+@media (min-width: 64em) {
+  .dish-grid { grid-template-columns: repeat(4, 1fr); }
+  .restaurant-grid { gap: 1.75rem; }
+}
+
+/* Container queries: each card adapts to ITS OWN width, not the viewport. */
+@container card (min-width: 26rem) {
+  .card { flex-direction: row; }
+  .card-img { width: 45%; height: auto; aspect-ratio: auto; }
+  .card-body { padding: 1.5rem; justify-content: center; }
+  .card-title { font-size: 1.5rem; }
+}
+@container card (min-width: 18rem) {
+  .card-title { font-size: 1.3rem; }
+}
+
+/* Hover effects only where hover exists (not on touch screens) */
+@media (hover: hover) {
+  .card, .dish { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  .card-img { transition: transform 0.35s ease; }
+  .card:hover, .card:focus-within { transform: translateY(-4px); box-shadow: 0 10px 24px rgb(31 27 24 / 0.14); }
+  .card:hover .card-img { transform: scale(1.04); }
+  .card { overflow: hidden; }
+  .chip:hover { background: #f6e8dc; }
+  .chip[aria-pressed="true"]:hover { background: var(--brand-dark); }
+  .cart-btn:hover, .nav-toggle:hover { background: #f6e8dc; }
+  .btn:hover { background: #f6e8dc; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .card, .dish, .card-img { transition: none; }
+  .card:hover, .card:focus-within, .card:hover .card-img { transform: none; }
+}
